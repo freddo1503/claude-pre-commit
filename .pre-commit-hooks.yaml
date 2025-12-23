@@ -1,0 +1,15 @@
+- id: claude-check
+  name: Claude Code File Validator
+  description: Validates Claude Code configuration files (SKILL.md, JSON, shell scripts)
+  entry: claude-check check --scope git
+  language: rust
+  files: \.(md|json|sh)$
+  pass_filenames: true
+
+- id: claude-check-autofix
+  name: Claude Code Auto-fix
+  description: Auto-fixes Claude Code configuration files
+  entry: claude-check fix --scope git
+  language: rust
+  files: \.(md|json|sh)$
+  pass_filenames: true

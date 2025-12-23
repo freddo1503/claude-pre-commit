@@ -1,0 +1,35 @@
+[package]
+name = "claude-check"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Pre-commit hook tool for validating Claude Code configuration files"
+
+[[bin]]
+name = "claude-check"
+path = "src/main.rs"
+
+[dependencies]
+claude-check-core = { path = "../claude-check-core" }
+claude-check-skill = { path = "../claude-check-skill" }
+claude-check-json = { path = "../claude-check-json" }
+claude-check-shell = { path = "../claude-check-shell" }
+claude-check-md = { path = "../claude-check-md" }
+claude-check-git = { path = "../claude-check-git" }
+
+clap = { workspace = true }
+clap_complete = { workspace = true }
+anyhow = { workspace = true }
+colored = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+dirs = { workspace = true }
+rayon = { workspace = true }
+
+[dev-dependencies]
+assert_cmd = { workspace = true }
+predicates = { workspace = true }
+tempfile = { workspace = true }

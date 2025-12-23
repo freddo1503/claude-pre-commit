@@ -1,0 +1,20 @@
+[package]
+name = "claude-check-md"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Markdown validator for Claude Code documentation"
+
+[dependencies]
+claude-check-core = { path = "../claude-check-core" }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+pulldown-cmark = { workspace = true }
+comrak = { workspace = true }
+regex = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

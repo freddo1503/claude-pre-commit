@@ -1,0 +1,22 @@
+[package]
+name = "claude-check-skill"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "SKILL.md validator for Claude Code Agent Skills"
+
+[dependencies]
+claude-check-core = { path = "../claude-check-core" }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_yaml = { workspace = true }
+regex = { workspace = true }
+pulldown-cmark = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+proptest = { workspace = true }
