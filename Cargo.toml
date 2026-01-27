@@ -13,11 +13,8 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-authors = ["Claude Code Pre-Commit Tool Contributors"]
 license = "MIT"
 repository = "https://github.com/freddo1503/claude-pre-commit"
-homepage = "https://github.com/freddo1503/claude-pre-commit"
-# Note: Edition 2025 not yet available; using 2024 (latest stable)
 
 [workspace.dependencies]
 # CLI

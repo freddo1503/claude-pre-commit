@@ -2,10 +2,8 @@
 name = "claude-check-git"
 version.workspace = true
 edition.workspace = true
-authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "Git integration for claude-check pre-commit hooks"
 
 [dependencies]

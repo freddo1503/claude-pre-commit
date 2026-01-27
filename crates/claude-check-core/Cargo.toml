@@ -2,10 +2,8 @@
 name = "claude-check-core"
 version.workspace = true
 edition.workspace = true
-authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "Core validation engine and traits for claude-check"
 
 [dependencies]

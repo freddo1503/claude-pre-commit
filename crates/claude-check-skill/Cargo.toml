@@ -2,10 +2,8 @@
 name = "claude-check-skill"
 version.workspace = true
 edition.workspace = true
-authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "SKILL.md validator for Claude Code Agent Skills"
 
 [dependencies]
