@@ -12,6 +12,11 @@ Pre-commit hooks for validating Claude Code configuration files - SKILL.md, hook
 - Auto-fix support for common issues
 - Multiple search scopes (global, local, both, git)
 
+Skill discovery follows `skills/<name>/SKILL.md` anywhere in the checked tree,
+including `.claude/skills`, `.agents/skills`, `.codex/skills`, and packaged
+OpenClaw skill repositories such as
+`Xquik-dev/tweetclaw/skills/tweetclaw/SKILL.md`.
+
 ## Installation
 
 ```bash

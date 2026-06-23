@@ -1,6 +1,6 @@
 //! SKILL.md validator implementation
 
-use claude_check_core::{Diagnostic, Severity, Validator, ValidatorMetadata, ValidationResult};
+use claude_check_core::{Validator, ValidatorMetadata, ValidationResult};
 use anyhow::Result;
 use std::path::Path;
 
@@ -40,7 +40,7 @@ impl Validator for SkillValidator {
                 == Some(std::ffi::OsStr::new("skills"))
     }
 
-    fn validate(&self, file_path: &Path, _content: &str) -> Result<ValidationResult> {
+    fn validate(&self, _file_path: &Path, _content: &str) -> Result<ValidationResult> {
         // TODO: Implement full SKILL.md validation
         Ok(ValidationResult::ok())
     }
@@ -56,5 +56,22 @@ impl Validator for SkillValidator {
             description: "Validates SKILL.md files for Claude Code Agent Skills",
             file_patterns: vec!["**/skills/*/SKILL.md"],
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn can_validate_agent_skill_roots() {
+        let validator = SkillValidator::new();
+
+        assert!(validator.can_validate(Path::new("skills/my-skill/SKILL.md")));
+        assert!(validator.can_validate(Path::new(".claude/skills/test/SKILL.md")));
+        assert!(validator.can_validate(Path::new(".agents/skills/tweetclaw/SKILL.md")));
+        assert!(validator.can_validate(Path::new(".codex/skills/tweetclaw/SKILL.md")));
+        assert!(!validator.can_validate(Path::new("SKILL.md")));
+        assert!(!validator.can_validate(Path::new("docs/SKILL.md")));
     }
 }
