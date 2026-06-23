@@ -2,7 +2,6 @@
 
 use anyhow::Result;
 use std::path::{Path, PathBuf};
-use walkdir::WalkDir;
 use ignore::WalkBuilder;
 
 /// File pattern to search for
@@ -194,6 +193,8 @@ mod tests {
         let pattern = FilePattern::SkillManifest;
         assert!(pattern.matches(Path::new("skills/my-skill/SKILL.md")));
         assert!(pattern.matches(Path::new(".claude/skills/test/SKILL.md")));
+        assert!(pattern.matches(Path::new(".agents/skills/tweetclaw/SKILL.md")));
+        assert!(pattern.matches(Path::new(".codex/skills/tweetclaw/SKILL.md")));
         assert!(!pattern.matches(Path::new("SKILL.md")));
         assert!(!pattern.matches(Path::new("docs/SKILL.md")));
     }
